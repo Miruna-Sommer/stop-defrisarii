@@ -1,67 +1,70 @@
-# 🌲 Stop defrișării — landing page
+# Stop defrișării
 
-A one-page website against illegal deforestation in Romania, built with **HTML and CSS only — no JavaScript**.
-It explains what we lose when forests disappear, how anyone can check a timber truck and report illegal logging,
-and invites visitors to make a pledge and sign up as volunteers.
+Un landing page împotriva tăierilor ilegale de păduri, făcut doar cu **HTML și CSS, fără JavaScript**.
+Pagina explică ce pierdem când dispare o pădure, cum verifici un transport de lemne și ce faci când vezi o tăiere suspectă.
+La final poți să-ți faci o „promisiune” și să te înscrii ca voluntar.
 
-**🔗 Live site: [miruna-sommer.github.io/stop-defrisarii](https://miruna-sommer.github.io/stop-defrisarii/)**
+**Site-ul live:** [miruna-sommer.github.io/stop-defrisarii](https://miruna-sommer.github.io/stop-defrisarii/)
 
-![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
-![No JavaScript](https://img.shields.io/badge/JavaScript-none-lightgrey)
-![Responsive](https://img.shields.io/badge/responsive-phone%20%26%20desktop-brightgreen)
+![Pagina pe desktop](docs/desktop-hero.jpg)
 
-![Desktop view](docs/desktop-hero.jpg)
+## Partea mea preferată: pădurea care crește
 
-## 🌱 The highlight: a pledge that grows a forest
-
-Every pledge you tick grows a fir tree where a stump used to be — and a counter shows how many trees your forest has.
-It's all done in CSS: hidden checkboxes, the `:checked` selector, CSS counters and transitions.
+În secțiunea „Promisiunea ta”, fiecare promisiune bifată face să crească un brad în locul unui ciot, iar dedesubt se numără câți brazi are pădurea.
+Totul e făcut în CSS: checkbox-uri ascunse, selectorul `:checked`, contoare CSS și tranziții.
 
 <p align="center">
-  <img src="docs/pledge-animation.gif" alt="Ticking the pledges grows fir trees" width="760">
+  <img src="docs/pledge-animation.gif" alt="Brazii cresc când bifezi promisiunile" width="720">
 </p>
 
-## ✨ CSS techniques used
+Cum funcționează pe scurt:
 
-| Feature | How it's made |
-|---------|---------------|
-| Growing trees | `transform: scaleY(0 → 1)` with a bouncy `cubic-bezier` transition, triggered by `#p1:checked ~ .forest .t1` |
-| Swaying trees | `@keyframes sway` — the crown rotates ±1.5° forever |
-| Tree counter | `counter-reset` / `counter-increment` on checked boxes, shown with `content: counter(brazi)` |
-| Fir trees, logo and stumps | drawn with `clip-path: polygon(...)` and gradients — no image files |
-| Trail mark on the trunk | the red-white-red Romanian hiking sign, made with `linear-gradient` |
-| Hamburger menu | checkbox hack: the three lines turn into an ✕, the menu slides open with `max-height` |
-| Layout | CSS Grid (`repeat(auto-fit, minmax(240px, 1fr))`) and Flexbox |
-| Form feedback | green / red borders with `:valid` and `:invalid:not(:placeholder-shown)` |
-| Hover effects | buttons and cards lift with `transform: translateY()` |
-| Accessibility | `:focus-visible` outlines, real `<label>`s, alt texts, `prefers-reduced-motion` turns animations off |
+- bradul pornește „turtit” cu `transform: scaleY(0)` și crește la `scaleY(1)` când e bifată promisiunea lui (`#p1:checked ~ .forest .t1`);
+- tranziția are un `cubic-bezier` care trece puțin peste 1, așa că bradul crește cu un mic „salt”;
+- coroana se leagănă continuu cu un `@keyframes`;
+- numărul de brazi vine din `counter-increment` pe checkbox-urile bifate, afișat cu `content: counter(brazi)`.
 
-## 📱 Works on phone and desktop
+## Alte lucruri făcute în CSS
 
-| Steps section (desktop) | Menu on a phone |
-|:---:|:---:|
-| <img src="docs/steps.jpg" width="520"> | <img src="docs/mobile-menu.jpg" width="230"> |
+- **Brazii, logo-ul și cioturile** sunt desenate cu `clip-path` și gradienți, nu sunt imagini.
+- **Marcajul turistic** de pe trunchiul din deschidere (alb-roșu-alb, ca pe traseele montane) e un `linear-gradient`.
+- **Meniul de pe telefon** se deschide fără JavaScript: un checkbox ascuns, iar cele trei linii ale butonului se transformă într-un X.
+- **Formularul** își colorează chenarul în verde sau roșu cu `:valid` și `:invalid`, după ce începi să scrii.
+- **Cardurile și butoanele** se ridică puțin la hover.
+- **Layout-ul** e făcut cu Grid și Flexbox.
+- **Accesibilitate:** contur vizibil la navigarea cu tastatura, etichete pentru toate câmpurile, texte alternative la imagini. Dacă cineva are activată opțiunea de animații reduse (`prefers-reduced-motion`), animațiile se opresc.
 
-Below 900 px the page switches to one column, the menu becomes a hamburger button
-and the pledge forest moves under the list.
+## Pe telefon
 
-## 📂 Structure
+<table>
+<tr>
+<td width="65%"><img src="docs/steps.jpg" alt="Secțiunea Ce poți face pe desktop"></td>
+<td width="35%"><img src="docs/mobile-menu.jpg" alt="Meniul deschis pe telefon"></td>
+</tr>
+<tr>
+<td>Secțiunea „Ce poți face” pe desktop</td>
+<td>Meniul deschis pe telefon</td>
+</tr>
+</table>
+
+Sub 900 px pagina trece pe o singură coloană, meniul devine buton „hamburger”, iar pădurea se mută sub lista de promisiuni.
+
+## Fișiere
 
 ```
-index.html        the page
-css/style.css     all the styling and animations
-images/           photos (Pixabay)
-docs/             screenshots for this README
+index.html        pagina
+css/style.css     stilurile și animațiile
+images/           fotografiile
+docs/             capturile din README
 ```
 
-To run it locally, just open `index.html` in a browser.
+Ca să vezi pagina local, deschizi `index.html` în browser.
 
-## 📸 Credits
+## Surse
 
-Photos by jplenio, pixel2013, jerzygorecki, tama66, wonderlandwoo and 1290go on [Pixabay](https://pixabay.com/).
-Fonts: Merriweather and Oswald from Google Fonts.
+Fotografiile sunt de pe [Pixabay](https://pixabay.com/) (jplenio, pixel2013, jerzygorecki, tama66, wonderlandwoo, 1290go).
+Fonturile Merriweather și Oswald sunt de la Google Fonts.
 
 ---
 
-Made by **Miruna Maria Sommer** — [GitHub](https://github.com/Miruna-Sommer) · [LinkedIn](https://www.linkedin.com/in/miruna-sommer-007601444/)
+Miruna Maria Sommer · [GitHub](https://github.com/Miruna-Sommer) · [LinkedIn](https://www.linkedin.com/in/miruna-sommer-007601444/)
