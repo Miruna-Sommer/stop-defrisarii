@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop defrișării - salvează pădurile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Oswald:wght@500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container navbar">
+
+            <a href="#acasa" class="logo">Stop defrișării</a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Deschide meniul">
+                <span></span>
+            </label>
+
+            <nav>
+                <ul class="menu">
+                    <li><a href="#de-ce">Ce pierdem</a></li>
+                    <li><a href="#ce-poti-face">Ce poți face</a></li>
+                    <li><a href="#promisiune">Promisiunea ta</a></li>
+                    <li><a href="#voluntar">Devino voluntar</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero" id="acasa">
+            <div class="container">
+                <span class="trail-mark" aria-hidden="true"></span>
+                <h1>Stop defrișărilor ilegale</h1>
+                <p class="hero-text">
+                    Pădurile se pot salva și cu ajutorul celor care trec prin ele.
+                    Află cum verifici un transport de lemne, ce faci când vezi o tăiere suspectă
+                    și cum poți ajuta, chiar de acasă.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#ce-poti-face" class="button">Vezi ce poți face</a>
+                    <a href="#promisiune" class="button button-light">Fă-ți promisiunea</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ce pierdem -->
+        <section id="de-ce">
+            <div class="container">
+                <h2>Ce pierdem când dispare pădurea</h2>
+                <p class="intro">Când tăiem o pădure, nu pierdem doar lemn. De ea depind lucruri de care avem nevoie în fiecare zi.</p>
+
+                <figure class="loss-photo">
+                    <img src="images/taiere-rasa.jpg" alt="Teren plin de cioturi, la marginea unei păduri de fag" width="1280" height="853">
+                    <figcaption>Așa arată o pădure după o tăiere rasă: rămân doar cioturile.</figcaption>
+                </figure>
+
+                <div class="reasons">
+                    <article class="reason">
+                        <h3>Aer mai curat</h3>
+                        <p>Copacii rețin praful și absorb dioxidul de carbon. O pădure întreagă funcționează ca un filtru uriaș.</p>
+                    </article>
+                    <article class="reason">
+                        <h3>Apă și sol</h3>
+                        <p>Rădăcinile fixează solul. Unde pădurea dispare, ploile mari aduc alunecări de teren și inundații.</p>
+                    </article>
+                    <article class="reason">
+                        <h3>Casă pentru animale</h3>
+                        <p>Urșii, cerbii, bufnițele și mii de specii de insecte au nevoie de pădure ca să trăiască.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ce poți face -->
+        <section id="ce-poti-face" class="light">
+            <div class="container">
+                <h2>Ce poți face</h2>
+                <p class="intro">Patru lucruri simple, pe care le poate face oricine.</p>
+
+                <ol class="steps">
+                    <li class="step">
+                        <img src="images/busteni.jpg" alt="Bușteni tăiați, stivuiți lângă un drum forestier" width="900" height="555">
+                        <h3>Verifici transportul de lemne</h3>
+                        <p>În aplicația Inspectorul Pădurii introduci numărul de înmatriculare al camionului și vezi dacă transportul este înregistrat.</p>
+                    </li>
+                    <li class="step">
+                        <img src="images/drum-forestier.jpg" alt="Drum forestier printr-o pădure de brazi, în lumina apusului" width="900" height="599">
+                        <h3>Suni la 112</h3>
+                        <p>Dacă transportul nu apare în aplicație sau vezi tăieri suspecte, anunți imediat la 112.</p>
+                    </li>
+                    <li class="step">
+                        <img src="images/puiet.jpg" alt="Un puiet de brad cu pământ, ținut în palme" width="900" height="600">
+                        <h3>Plantezi un copac</h3>
+                        <p>Te alături unei acțiuni de împădurire. Primăvara și toamna se organizează multe, în toată țara.</p>
+                    </li>
+                    <li class="step">
+                        <img src="images/padure-curata.jpg" alt="Pădure curată, cu pietre acoperite de mușchi" width="900" height="600">
+                        <h3>Lași pădurea curată</h3>
+                        <p>Îți iei gunoiul cu tine și faci foc doar în locurile amenajate. Un singur foc scăpat de sub control poate arde hectare întregi.</p>
+                    </li>
+                </ol>
+
+                <p class="resource">
+                    Aplicația oficială:
+                    <a href="https://inspectorulpadurii.ro/">inspectorulpadurii.ro</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Promisiunea ta -->
+        <section id="promisiune">
+            <div class="container">
+                <h2>Promisiunea ta</h2>
+                <p class="intro">Bifează ce promiți. Pentru fiecare promisiune crește un brad în locul unui copac tăiat.</p>
+
+                <div class="pledge">
+                    <input type="checkbox" id="p1" class="pledge-check">
+                    <label for="p1" class="pledge-item">Nu las gunoaie în pădure</label>
+
+                    <input type="checkbox" id="p2" class="pledge-check">
+                    <label for="p2" class="pledge-item">Fac foc doar în locurile amenajate</label>
+
+                    <input type="checkbox" id="p3" class="pledge-check">
+                    <label for="p3" class="pledge-item">Verific camioanele cu lemne și sun la 112 când ceva nu e în regulă</label>
+
+                    <input type="checkbox" id="p4" class="pledge-check">
+                    <label for="p4" class="pledge-item">Particip la o acțiune de plantare</label>
+
+                    <div class="forest" aria-hidden="true">
+                        <span class="spot spot-1"><span class="tree t1"></span></span>
+                        <span class="spot spot-2"><span class="tree t2"></span></span>
+                        <span class="spot spot-3"><span class="tree t3"></span></span>
+                        <span class="spot spot-4"><span class="tree t4"></span></span>
+                    </div>
+
+                    <p class="count">Pădurea ta are <span class="counter"></span> din 4 brazi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Devino voluntar -->
+        <section id="voluntar" class="dark">
+            <div class="container form-layout">
+
+                <div class="form-text">
+                    <h2>Devino voluntar</h2>
+                    <p>
+                        Lasă-ne datele tale și te anunțăm când organizăm următoarea acțiune de împădurire
+                        sau de curățenie aproape de tine.
+                    </p>
+                </div>
+
+                <form class="volunteer" action="mailto:voluntari@example.com" method="post" enctype="text/plain">
+                    <label for="nume">Nume și prenume</label>
+                    <input type="text" id="nume" name="nume" placeholder="Andrei Popa" required>
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="andrei@exemplu.ro" required>
+
+                    <label for="judet">Județul</label>
+                    <select id="judet" name="judet">
+                        <option>Alba</option>
+                        <option>Argeș</option>
+                        <option>Brașov</option>
+                        <option>București</option>
+                        <option>Cluj</option>
+                        <option>Prahova</option>
+                        <option>Sibiu</option>
+                        <option>Suceava</option>
+                        <option>Alt județ</option>
+                    </select>
+
+                    <label for="mesaj">Cum vrei să ajuți?</label>
+                    <textarea id="mesaj" name="mesaj" placeholder="Plantare, curățenie, promovare..." required></textarea>
+
+                    <button type="submit">Trimite înscrierea</button>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <ul class="footer-links">
+            <li><a href="https://www.facebook.com/">Facebook</a></li>
+            <li><a href="https://x.com/">Twitter</a></li>
+            <li><a href="mailto:voluntari@example.com">voluntari@example.com</a></li>
+        </ul>
+        <p>Fotografii: jplenio, pixel2013, jerzygorecki, tama66, wonderlandwoo și 1290go, de pe <a href="https://pixabay.com/">Pixabay</a></p>
+        <p>&copy; 2026 Stop defrișării. Toate drepturile rezervate.</p>
+    </footer>
+
+</body>
+
+</html>

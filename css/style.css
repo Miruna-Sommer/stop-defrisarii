@@ -1,0 +1,988 @@
+
+/* General */
+
+/* Padding-ul și bordura intră în lățimea elementelor */
+* {
+    box-sizing: border-box;
+}
+
+/* Derulare lină la linkurile din meniu */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fontul, culorile și spațierea textului din toată pagina */
+body {
+    margin: 0;
+    font-family: "Merriweather", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #1f2a22;
+    background-color: #f8f9f4;
+}
+
+/* Fontul și culoarea titlurilor */
+h1,
+h2,
+h3 {
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #1b5e20;
+}
+
+/* Imaginile nu depășesc containerul */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Centrează conținutul și îi limitează lățimea */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Spațiu sus și jos la fiecare secțiune */
+section {
+    padding: 80px 0;
+}
+
+/* Fundal verde deschis */
+.light {
+    background-color: hsl(95 30% 92%);
+}
+
+/* Textul scurt de sub titluri */
+.intro {
+    max-width: 620px;
+    margin: 0 0 40px;
+    color: #4a5a4f;
+}
+
+/* Contur vizibil pentru navigarea cu tastatura */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #c62f2f;
+    outline-offset: 3px;
+}
+
+/* Titlurile secțiunilor */
+
+/* Mărimea titlurilor de secțiune */
+h2 {
+    margin: 0 0 14px;
+    font-size: 40px;
+}
+
+/* Linia roșie de sub titluri */
+h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 2px;
+    background-color: #c62f2f;
+}
+
+/* Header */
+
+/* Bara de sus, verde închis */
+.site-header {
+    position: relative;
+    background-color: #173f2a;
+}
+
+/* Logo în stânga, meniu în dreapta */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/* Numele site-ului */
+.logo {
+    display: flex;
+    align-items: center;
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Bradul din logo, desenat cu clip-path */
+.logo::before {
+    content: "";
+    width: 22px;
+    height: 28px;
+    margin-right: 10px;
+    background-color: #8fbf6a;
+    clip-path: polygon(50% 0, 100% 80%, 60% 80%, 60% 100%, 40% 100%, 40% 80%, 0 80%);
+}
+
+/* Linkurile din meniu, pe un rând */
+.menu {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Aspectul linkurilor din meniu */
+.menu a {
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+/* Subliniere roșie la hover */
+.menu a:hover {
+    color: #d8ecd9;
+    text-decoration: underline;
+    text-decoration-color: #c62f2f;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+}
+
+/* Checkbox-ul care deschide meniul pe telefon, ascuns */
+.nav-toggle {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+/* Butonul hamburger, ascuns pe desktop */
+.nav-toggle-label {
+    display: none;
+}
+
+/* Hero */
+
+/* Imaginea de fundal, cu un strat verde peste ea */
+.hero {
+    padding: 120px 0;
+    color: #ffffff;
+    background-color: #173f2a;
+    background-image:
+        linear-gradient(90deg, rgb(23 63 42 / 0.92), rgb(23 63 42 / 0.45)),
+        url("../images/padure.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Bucata de trunchi de deasupra titlului */
+.trail-mark {
+    position: relative;
+    display: block;
+    width: 66px;
+    height: 100px;
+    margin-bottom: 26px;
+    border-radius: 10px;
+    background-color: #6b4f3a;
+    background-image:
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 10px),
+        linear-gradient(90deg, #3f2e22, #7d5e47 35%, #6b4f3a 65%, #3f2e22);
+}
+
+/* Marcajul turistic pictat pe trunchi */
+.trail-mark::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    background: linear-gradient(#ffffff 0 33%, #c62f2f 33% 67%, #ffffff 67%);
+}
+
+/* Titlul mare, cu mărime flexibilă */
+.hero h1 {
+    max-width: 700px;
+    margin: 0 0 24px;
+    font-size: clamp(38px, 6vw, 68px);
+    color: #ffffff;
+}
+
+/* Textul din deschidere */
+.hero-text {
+    max-width: 560px;
+    margin: 0 0 36px;
+    font-size: 18px;
+    color: #e6efdf;
+}
+
+/* Butoanele, unul lângă altul */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Butonul roșu */
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    background-color: #c62f2f;
+    text-decoration: none;
+    border: 2px solid #c62f2f;
+    border-radius: 4px;
+    transition: background-color 0.25s, transform 0.25s;
+}
+
+/* La hover, butonul se închide la culoare și se ridică */
+.button:hover {
+    background-color: #a52424;
+    transform: translateY(-2px);
+}
+
+/* Butonul transparent, cu contur alb */
+.button-light {
+    background-color: transparent;
+    border-color: #ffffff;
+}
+
+/* La hover devine alb */
+.button-light:hover {
+    background-color: #ffffff;
+    color: #173f2a;
+}
+
+/* Ce pierdem */
+
+/* Spațiu sub imaginea cu cioturi */
+.loss-photo {
+    margin: 0 0 32px;
+}
+
+/* Imaginea lată, decupată 21:9 */
+.loss-photo img {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #cfdcc3;
+}
+
+/* Textul de sub imagine */
+.loss-photo figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    font-style: italic;
+    color: #4a5a4f;
+}
+
+/* Trei coloane egale, cu Grid */
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* O coloană: fundal alb, linie verde sus */
+.reason {
+    padding: 28px;
+    background-color: #ffffff;
+    border-top: 4px solid #5f8a45;
+}
+
+/* Coloana din mijloc, pe fundal închis */
+.reason:nth-child(2) {
+    background-color: #1b5e20;
+    color: #e6efdf;
+}
+
+/* Titlul alb din coloana din mijloc */
+.reason:nth-child(2) h3 {
+    color: #ffffff;
+}
+
+/* Titlurile coloanelor */
+.reason h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+/* Fără spațiu sub text */
+.reason p {
+    margin: 0;
+}
+
+/* Ce poți face */
+
+/* Cardurile pașilor: câte încap pe un rând, de minimum 240px */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: pas;
+}
+
+/* Un card cu imagine și text */
+.step {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* La hover, cardul se ridică */
+.step:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgb(0 71 122 / 0.15);
+}
+
+/* Numărul pasului, pe imagine */
+.step::before {
+    counter-increment: pas;
+    content: counter(pas);
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-size: 20px;
+    color: #ffffff;
+    background-color: #c62f2f;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+}
+
+/* Imaginea cardului, decupată 3:2 */
+.step img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background-color: #cfdcc3;
+}
+
+/* Titlul pasului */
+.step h3 {
+    margin: 18px 20px 8px;
+    font-size: 22px;
+}
+
+/* Textul pasului */
+.step p {
+    margin: 0 20px 22px;
+    font-size: 15px;
+}
+
+/* Rândul cu linkul spre aplicație */
+.resource {
+    margin: 32px 0 0;
+}
+
+/* Linkul spre aplicație */
+.resource a {
+    color: #00477a;
+    font-weight: 700;
+}
+
+/* Promisiunea ta */
+
+/* Promisiunile în stânga, pădurea în dreapta */
+.pledge {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 12px;
+    counter-reset: brazi;
+}
+
+/* Checkbox-urile, ascunse vizual */
+.pledge-check {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+/* Fiecare bifă adaugă 1 la contor */
+.pledge-check:checked {
+    counter-increment: brazi;
+}
+
+/* Rândul unei promisiuni */
+.pledge-item {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    padding: 12px 18px;
+    background-color: #ffffff;
+    border: 2px solid #d9e4cf;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+/* Cerculețul de bifat */
+.pledge-item::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #5f8a45;
+    border-radius: 50%;
+    transition: background-color 0.25s;
+}
+
+/* Bordură verde la hover */
+.pledge-item:hover {
+    border-color: #5f8a45;
+}
+
+/* Promisiunea bifată devine verde */
+.pledge-check:checked + .pledge-item {
+    background-color: #13855c;
+    border-color: #13855c;
+    color: #ffffff;
+}
+
+/* Bifa din cerculeț */
+.pledge-check:checked + .pledge-item::before {
+    content: "✓";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: #13855c;
+    background-color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Contur la navigarea cu tastatura */
+.pledge-check:focus-visible + .pledge-item {
+    outline: 3px solid #c62f2f;
+    outline-offset: 2px;
+}
+
+/* Pădurea: cer deschis și iarbă jos */
+.forest {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    min-height: 260px;
+    padding: 0 20px;
+    border-radius: 6px;
+    background: linear-gradient(hsl(95 30% 92%) 0 82%, #6b8f4f 82%);
+}
+
+/* Locul fiecărui copac */
+.spot {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 22px;
+}
+
+/* Ciotul unui copac tăiat */
+.spot::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 26px;
+    height: 18px;
+    margin-left: -13px;
+    background: linear-gradient(#c9a27e 0 5px, #6b4f3a 5px);
+    border-radius: 50% 50% 2px 2px / 5px 5px 2px 2px;
+    transition: opacity 0.4s;
+}
+
+/* Ciotul dispare când crește bradul */
+#p1:checked ~ .forest .spot-1::after,
+#p2:checked ~ .forest .spot-2::after,
+#p3:checked ~ .forest .spot-3::after,
+#p4:checked ~ .forest .spot-4::after {
+    opacity: 0;
+}
+
+/* Bradul, ascuns la început (scaleY(0)) */
+.tree {
+    position: relative;
+    width: 70px;
+    height: 170px;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* Coroana bradului, care se leagănă */
+.tree::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 85%;
+    background-color: #2f6b3f;
+    clip-path: polygon(50% 0, 72% 30%, 62% 30%, 88% 62%, 74% 62%, 100% 100%, 0 100%, 26% 62%, 12% 62%, 38% 30%, 28% 30%);
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+/* Trunchiul bradului */
+.tree::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 43%;
+    width: 14%;
+    height: 18%;
+    background-color: #6b4f3a;
+}
+
+/* Brazi de înălțimi și nuanțe diferite */
+.spot:nth-child(2) .tree {
+    height: 130px;
+}
+
+.spot:nth-child(2) .tree::before {
+    background-color: #3f7d4c;
+}
+
+.spot:nth-child(3) .tree {
+    height: 190px;
+}
+
+.spot:nth-child(3) .tree::before {
+    background-color: #1f5434;
+}
+
+.spot:nth-child(4) .tree {
+    height: 145px;
+}
+
+.spot:nth-child(4) .tree::before {
+    background-color: #4c8a52;
+}
+
+/* Bradul crește când e bifată promisiunea lui */
+#p1:checked ~ .forest .t1,
+#p2:checked ~ .forest .t2,
+#p3:checked ~ .forest .t3,
+#p4:checked ~ .forest .t4 {
+    transform: scaleY(1);
+}
+
+/* Animația de legănare a coroanei */
+@keyframes sway {
+    0% {
+        transform: rotate(-1.5deg);
+    }
+
+    100% {
+        transform: rotate(1.5deg);
+    }
+}
+
+/* Textul contorului */
+.count {
+    grid-column: 2;
+    margin: 4px 0 0;
+    text-align: center;
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-size: 20px;
+    color: #1b5e20;
+}
+
+/* Afișează numărul de brazi */
+.counter::before {
+    content: counter(brazi);
+    font-size: 26px;
+    color: #c62f2f;
+}
+
+/* Devino voluntar */
+
+/* Secțiunea albastră de voluntariat */
+.dark {
+    background-color: #00477a;
+    color: #e3eef6;
+}
+
+/* Titlul alb */
+.dark h2 {
+    color: #ffffff;
+}
+
+/* Textul în stânga, formularul în dreapta */
+.form-layout {
+    display: flex;
+    gap: 60px;
+}
+
+/* Lățimea textului */
+.form-text {
+    flex: 1;
+}
+
+/* Lățimea formularului */
+.volunteer {
+    flex: 1.3;
+}
+
+/* Etichetele câmpurilor */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.03em;
+}
+
+/* Câmpurile formularului */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    font-family: "Merriweather", Georgia, serif;
+    font-size: 16px;
+    color: #1f2a22;
+    background-color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+}
+
+/* Câmpul de mesaj, mai înalt */
+textarea {
+    height: 120px;
+}
+
+/* Bordură verde pe câmpul selectat */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #8fbf6a;
+}
+
+/* Bordură roșie dacă e completat greșit */
+input:not(:placeholder-shown):invalid {
+    border-color: #e57373;
+}
+
+/* Bordură verde dacă e completat corect */
+input:not(:placeholder-shown):valid {
+    border-color: #8fbf6a;
+}
+
+/* Textul de ajutor din câmpuri, gri */
+input::placeholder,
+textarea::placeholder {
+    color: #8a948c;
+}
+
+/* Butonul de trimitere */
+button {
+    padding: 14px 30px;
+    font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    background-color: #c62f2f;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.25s;
+}
+
+/* La hover se închide la culoare */
+button:hover {
+    background-color: #a52424;
+}
+
+/* Footer */
+
+/* Footerul, cu textul centrat */
+footer {
+    padding: 40px 5%;
+    text-align: center;
+    font-size: 14px;
+    color: #c9d8cd;
+    background-color: #10291c;
+}
+
+/* Spațiu între rânduri */
+footer p {
+    margin: 6px 0 0;
+}
+
+/* Linkurile albe */
+footer a {
+    color: #ffffff;
+}
+
+/* Linkurile de contact, pe un rând */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 28px;
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    font-size: 15px;
+}
+
+/* Verde la hover */
+.footer-links a:hover {
+    color: #8fbf6a;
+}
+
+/* Responsive */
+
+/* Sub 900px: coloanele de la „Ce pierdem” unul sub altul */
+@media (max-width: 900px) {
+
+    .reasons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sub 900px: meniul hamburger și o singură coloană */
+@media (max-width: 900px) {
+
+    /* Butonul hamburger devine vizibil */
+    .nav-toggle-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin-left: auto;
+        border-radius: 6px;
+        background-color: #24553a;
+        cursor: pointer;
+    }
+
+    /* Cele trei linii ale butonului */
+    .nav-toggle-label span,
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        display: block;
+        position: relative;
+        width: 22px;
+        height: 2px;
+        background-color: #ffffff;
+        transition: transform 0.25s, background-color 0.25s;
+    }
+
+    /* Liniile de sus și de jos */
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        content: "";
+        position: absolute;
+    }
+
+    /* Poziția liniei de sus */
+    .nav-toggle-label span::before {
+        top: -7px;
+    }
+
+    /* Poziția liniei de jos */
+    .nav-toggle-label span::after {
+        top: 7px;
+    }
+
+    /* Contur la navigarea cu tastatura */
+    .nav-toggle:focus-visible + .nav-toggle-label {
+        outline: 3px solid #c62f2f;
+    }
+
+    /* Meniul deschis: linia din mijloc dispare... */
+    .nav-toggle:checked + .nav-toggle-label span {
+        background-color: transparent;
+    }
+
+    /* ...iar celelalte două formează un X */
+    .nav-toggle:checked + .nav-toggle-label span::before {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle:checked + .nav-toggle-label span::after {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Meniul, închis (înălțime 0), sub header */
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        flex-direction: column;
+        gap: 0;
+        padding: 0 5%;
+        background-color: #173f2a;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    /* Meniul deschis */
+    .nav-toggle:checked ~ nav .menu {
+        max-height: 400px;
+    }
+
+    /* Linkuri mari, ușor de apăsat cu degetul */
+    .menu a {
+        display: block;
+        padding: 16px 0;
+        font-size: 22px;
+        border-top: 1px solid #2c5a40;
+    }
+
+    /* Culoare mai deschisă la apăsare */
+    .menu a:hover {
+        text-decoration: none;
+        color: #a9d6a0;
+    }
+
+    /* Ultimul link arată ca un buton roșu */
+    .menu li:last-child a {
+        margin: 14px 0 20px;
+        padding: 12px;
+        text-align: center;
+        background-color: #c62f2f;
+        border-top: none;
+        border-radius: 4px;
+    }
+
+    /* Spații mai mici între secțiuni */
+    section {
+        padding: 56px 0;
+    }
+
+    /* Deschiderea mai scundă */
+    .hero {
+        padding: 70px 0;
+    }
+
+    /* Text puțin mai mic */
+    .hero-text {
+        font-size: 16px;
+    }
+
+    /* Imaginea cu cioturi, mai înaltă */
+    .loss-photo img {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Butoanele unul sub altul */
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    /* Text centrat în butoane */
+    .hero-buttons .button {
+        text-align: center;
+    }
+
+    /* Titluri mai mici */
+    h2 {
+        font-size: 32px;
+    }
+
+    /* Promisiunea pe o singură coloană */
+    .pledge {
+        grid-template-columns: 1fr;
+    }
+
+    /* Pădurea și contorul, sub listă */
+    .forest,
+    .count {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* Pădure mai scundă */
+    .forest {
+        min-height: 200px;
+        margin-top: 8px;
+    }
+
+    /* Brazi mai mici */
+    .tree {
+        width: 54px;
+        height: 130px;
+    }
+
+    .spot:nth-child(2) .tree {
+        height: 100px;
+    }
+
+    .spot:nth-child(3) .tree {
+        height: 150px;
+    }
+
+    .spot:nth-child(4) .tree {
+        height: 115px;
+    }
+
+    /* Formularul sub text */
+    .form-layout {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Butonul pe toată lățimea */
+    button {
+        width: 100%;
+    }
+}
+
+/* Mai puține animații */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Fără derulare lină */
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Fără animații și tranziții */
+    .tree,
+    .tree::before,
+    .spot::after,
+    .menu,
+    .step,
+    .button,
+    .pledge-item {
+        transition: none;
+        animation: none;
+    }
+}
+
